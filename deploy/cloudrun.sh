@@ -106,6 +106,7 @@ g projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$BUILD_
 
 echo "==> Building and deploying $SERVICE to $REGION"
 # ^|^ switches the env-var separator so commas in values survive.
+# --set-env-vars replaces every env var, so each hosted setting must be listed here.
 g run deploy "$SERVICE" \
   --region "$REGION" \
   --source "$ROOT" \

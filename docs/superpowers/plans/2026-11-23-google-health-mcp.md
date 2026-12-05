@@ -169,7 +169,7 @@ git commit -m "docker: ベースイメージをダイジェストで固定"
 - [ ] プロジェクト ID を利用者に決めてもらい、`gcloud projects create <ID>` で作る
 - [ ] 請求先アカウントを利用者に確認し、`gcloud billing projects link <ID> --billing-account <ACCOUNT>` で紐付ける
 - [ ] `gcloud services enable health.googleapis.com --project <ID>`
-- [ ] 予算アラートを作る: `gcloud billing budgets create --billing-account <ACCOUNT> --display-name google-health-mcp --budget-amount <5ドル相当><通貨> --threshold-rule percent=0.5 --threshold-rule percent=0.9 --threshold-rule percent=1.0 --filter-projects projects/<ID>`。通貨は請求先アカウントに合わせる
+- [ ] 予算アラートを作る: `gcloud billing budgets create --billing-account <ACCOUNT> --display-name google-health-mcp --budget-amount <1ドル相当><通貨> --threshold-rule percent=0.5 --threshold-rule percent=0.9 --threshold-rule percent=1.0 --filter-projects projects/<ID>`。通貨は請求先アカウントに合わせる
 - [ ] 利用者がコンソールで Google Auth Platform を設定する: ブランディング、対象（外部・テスト・自分をテストユーザーに追加）、データアクセス（既定5スコープと `openid`, `email`）。スコープの一覧は `internal/auth/auth.go:36-42`
 - [ ] 利用者が Desktop app の OAuth クライアントを作り、JSON を `~/Library/Application Support/google-health-mcp/credentials.json` に置く
 
